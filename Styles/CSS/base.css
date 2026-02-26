@@ -1,0 +1,264 @@
+/* ========================================
+   BASE.CSS - Variáveis, Reset e Tipografia Global
+   ======================================== */
+
+:root {
+    /* Paleta de Cores Refinada - Tons de Azul */
+    --smart-blue:      #0466c8;
+    --sapphire:        #0353a4;
+    --regal-navy:      #023e7d;
+    --prussian-blue:   #002855;
+    --prussian-blue-2: #001845;
+    --prussian-blue-3: #001233;
+    --twilight-indigo: #33415c;
+    --blue-slate:      #5c677d;
+    --slate-grey:      #7d8597;
+    --lavender-grey:   #979dac;
+    
+    /* Compatibilidade com código legado */
+    --cor-principal: #001233;
+    --cor-secundaria: #0466c8;
+    
+    /* Tons claros */
+    --cor-luz: #dce8f8;
+    --cor-branco: #ffffff;
+    --cor-texto-claro: #e8edf5;
+    --cor-texto-card: #c8d8ef;
+    
+    /* Cinzas auxiliares */
+    --cor-cinza-1: #f5f5f5;
+    --cor-cinza-2: #e0e0e0;
+    --cor-cinza-3: #808080;
+    --cor-cinza-4: #3a3a3a;
+    
+    /* Tipografia */
+    --fonte-serif: 'Cormorant Garamond', Georgia, serif;
+    --fonte-sans: 'DM Sans', system-ui, sans-serif;
+    
+    --peso-regular: 400;
+    --peso-medio: 500;
+    --peso-bold: 600;
+    --peso-muito-bold: 700;
+    
+    /* Tamanhos de Fonte Base */
+    --tamanho-xs: 0.75rem;      /* 12px */
+    --tamanho-sm: 0.875rem;     /* 14px */
+    --tamanho-base: 1rem;       /* 16px */
+    --tamanho-lg: 1.125rem;     /* 18px */
+    --tamanho-xl: 1.5rem;       /* 24px */
+    --tamanho-2xl: 2rem;        /* 32px */
+    --tamanho-3xl: 2.5rem;      /* 40px */
+    --tamanho-4xl: 3.5rem;      /* 56px */
+    
+    /* Espaçamento */
+    --espaco-xs: 0.25rem;
+    --espaco-sm: 0.5rem;
+    --espaco-base: 1rem;
+    --espaco-lg: 1.5rem;
+    --espaco-xl: 2rem;
+    --espaco-2xl: 3rem;
+    --espaco-3xl: 4rem;
+    
+    /* Sombras */
+    --sombra-sm: 0 2px 4px rgba(0, 18, 51, 0.1);
+    --sombra-md: 0 4px 12px rgba(0, 18, 51, 0.15);
+    --sombra-lg: 0 10px 30px rgba(0, 18, 51, 0.2);
+    --sombra-xl: 0 20px 50px rgba(0, 18, 51, 0.25);
+    
+    /* Raios de Borda */
+    --raio-xs: 4px;
+    --raio-sm: 8px;
+    --raio-md: 12px;
+    --raio-lg: 16px;
+    --raio-xl: 20px;
+    --raio-completo: 50%;
+    
+    /* Transições */
+    --transicao-rapida: 150ms ease-in-out;
+    --transicao-normal: 300ms ease-in-out;
+    --transicao-lenta: 500ms ease-in-out;
+    
+    /* Z-index */
+    --z-canvas: 1;
+    --z-conteudo: 10;
+    --z-overlay: 100;
+    --z-confetes: 101;
+    --z-tooltip: 102;
+}
+
+/* ========================================
+   RESET GLOBAL
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fonte-sans);
+    font-size: var(--tamanho-base);
+    font-weight: var(--peso-regular);
+    line-height: 1.6;
+    color: var(--cor-principal);
+    background: linear-gradient(135deg, #001233 0%, #0d47a1 50%, #0466c8 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Telas muito grandes - ajuste de fundo */
+@media (min-height: 1200px) {
+    body {
+        background-attachment: fixed;
+    }
+}
+
+/* ========================================
+   TIPOGRAFIA
+   ======================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--fonte-serif);
+    font-weight: var(--peso-muito-bold);
+    line-height: 1.2;
+    margin-bottom: var(--espaco-base);
+}
+
+h1 {
+    font-size: var(--tamanho-4xl);
+}
+
+h2 {
+    font-size: var(--tamanho-3xl);
+}
+
+h3 {
+    font-size: var(--tamanho-2xl);
+}
+
+p {
+    margin-bottom: var(--espaco-base);
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+a {
+    color: var(--cor-secundaria);
+    text-decoration: none;
+    transition: color var(--transicao-rapida);
+}
+
+a:hover {
+    color: var(--cor-principal);
+    text-decoration: underline;
+}
+
+strong {
+    font-weight: var(--peso-muito-bold);
+}
+
+em {
+    font-style: italic;
+}
+
+/* ========================================
+   ELEMENTOS DE FORMULÁRIO
+   ======================================== */
+
+button {
+    font-family: var(--fonte-sans);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transicao-normal);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+input, textarea, select {
+    font-family: var(--fonte-sans);
+    border: 1px solid var(--cor-cinza-2);
+    border-radius: var(--raio-md);
+    padding: var(--espaco-base);
+    font-size: var(--tamanho-base);
+}
+
+/* ========================================
+   CONTAINER PRINCIPAL
+   ======================================== */
+
+.container {
+    position: relative;
+    z-index: var(--z-conteudo);
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--espaco-2xl) var(--espaco-lg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--espaco-2xl);
+}
+
+/* ========================================
+   CANVAS DE FUNDO
+   ======================================== */
+
+#particlesCanvas,
+#confettiesCanvas {
+    display: block;
+    background-color: transparent;
+}
+
+#particlesCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-canvas);
+    pointer-events: none;
+}
+
+#confettiesCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--z-confetes);
+    pointer-events: none;
+}
+
+/* ========================================
+   ACESSIBILIDADE
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Foco visível para navegação por teclado */
+*:focus-visible {
+    outline: 3px solid var(--cor-secundaria);
+    outline-offset: 2px;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--cor-secundaria);
+    outline-offset: 2px;
+}

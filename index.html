@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Um Pedido Especial — Prof. Danilo Souza Almeida</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="Styles/CSS/base.css">
+    <link rel="stylesheet" href="Styles/CSS/componentes.css">
+    <link rel="stylesheet" href="Styles/CSS/responsive.css">
+</head>
+<body>
+    <!-- Canvas de fundo com partículas animadas -->
+    <canvas id="particlesCanvas"></canvas>
+    
+    <!-- Canvas de confetes (overlay) -->
+    <canvas id="confettiesCanvas"></canvas>
+    
+    <!-- Overlay de confirmação (Aceito) -->
+    <div class="overlay" id="overlayAceito">
+        <div class="overlay-icon"><i class="fas fa-party-horn"></i></div>
+        <h2 class="overlay-titulo">Que alegria imensurável,<br>Professor!</h2>
+        <p class="overlay-texto">A Turma Nina da Hora vai guardar este "sim" para sempre. Que nossa formatura seja tão especial quanto tudo o que o senhor nos ensinou.</p>
+        <button class="btn-close" id="btnFecharAceito"><i class="fas fa-times"></i> Fechar</button>
+    </div>
+    
+    <!-- Overlay de espera (Pensar) -->
+    <div class="overlay" id="overlayPensar">
+        <div class="overlay-icon"><i class="fas fa-heart"></i></div>
+        <h2 class="overlay-titulo">Sem pressa, Professor…</h2>
+        <p class="overlay-texto">Mas saiba que nossos corações já têm o nome do senhor reservado nesse lugar. Quando estiver pronto, estaremos aqui esperando com o mesmo carinho de sempre.</p>
+        <button class="btn-close" id="btnFecharPensar"><i class="fas fa-arrow-left"></i> Voltar ao convite</button>
+    </div>
+    
+    <!-- Container principal -->
+    <main class="container">
+        <!-- Selo com linha decorativa -->
+        <section class="selo">
+            <div class="selo-linha-esquerda"></div>
+            <span class="selo-texto">Turma Nina da Hora <i class="fas fa-circle" style="font-size: 0.3em; vertical-align: middle;"></i> 2025</span>
+            <div class="selo-linha-direita"></div>
+        </section>
+        
+        <!-- Hero - Título principal -->
+        <section class="hero">
+            <p class="hero-eyebrow">Um pedido do coração</p>
+            <h1 class="hero-titulo">
+                Professor,<br><em class="destaque">você foi escolhido</em>
+            </h1>
+            <p class="hero-subtitulo">Há pessoas que deixam marcas que o diploma<br>nunca será capaz de medir.</p>
+        </section>
+        
+        <!-- Ornamento - Separador com diamantes -->
+        <section class="ornamento">
+            <i class="fas fa-gem diamante"></i>
+            <i class="fas fa-circle diamante-centro" style="font-size: 0.35rem;"></i>
+            <i class="fas fa-gem diamante"></i>
+        </section>
+        
+        <!-- Foto com anel rotativo -->
+        <section class="foto-container">
+            <div class="foto-anel">
+                <i class="fas fa-graduation-cap foto-placeholder"></i>
+                <div class="foto-ring"></div>
+            </div>
+        </section>
+        
+        <!-- Carta com glassmorphism -->
+        <section class="carta">
+            <p class="carta-texto">
+                Professor <strong>Danilo Souza Almeida</strong>, ao longo desta jornada o senhor foi muito mais do que um educador — foi uma bússola. Nos momentos de dúvida, suas palavras nos lembravam por que escolhemos estar aqui.
+            </p>
+            <p class="carta-texto">
+                Com profundo respeito e imensa gratidão, a <strong>Turma Nina da Hora</strong> gostaria de tê-lo ao nosso lado no momento mais especial desta fase: nossa <strong>formatura</strong>.
+            </p>
+            <p class="carta-texto">
+                Seria uma honra enorme contar com o senhor como nosso <strong>padrinho</strong>. Porque nenhum nome faria mais sentido nessa cerimônia do que o de quem ajudou a nos formar de verdade.
+            </p>
+            
+            <!-- Tag da turma -->
+            <div class="tag-turma"><i class="fas fa-star" style="font-size: 0.6rem;"></i> Turma Nina da Hora <i class="fas fa-star" style="font-size: 0.6rem;"></i></div>
+        </section>
+        
+        <!-- Grupo de botões CTA -->
+        <section class="botoes-container">
+            <div class="btn-row" id="btnRow">
+                <button class="btn btn-primary" id="btnAceito">
+                    <i class="fas fa-graduation-cap"></i> Aceito com honra!
+                </button>
+                <div class="btn-divider" id="btnDivider"></div>
+                <button class="btn btn-danger" id="btnNaoAceito">
+                    Não aceito esta honra
+                </button>
+            </div>
+            
+            <!-- Tooltip para o botão "impossível" -->
+            <div class="tooltip" id="tooltipNaoAceito">
+                <span class="tooltip-texto"></span>
+            </div>
+            
+            <!-- Botão secundário -->
+            <button class="btn btn-secondary" id="btnPensar">
+                Preciso pensar um pouco…
+            </button>
+        </section>
+        
+        <!-- Footer - Assinatura -->
+        <footer class="footer">
+            <p class="footer-texto">Turma Nina da Hora <i class="fas fa-circle" style="font-size: 0.25em; vertical-align: middle;"></i> Com carinho &amp; gratidão</p>
+        </footer>
+    </main>
+    
+    <!-- Scripts -->
+    <script src="Styles/JS/animacoes.js"></script>
+    <script src="Script/JS/particulas.js"></script>
+    <script src="Script/JS/botoes.js"></script>
+    <script src="APIs REST/confirmacao.js"></script>
+</body>
+</html>

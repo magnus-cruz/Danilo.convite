@@ -1,0 +1,635 @@
+/* ========================================
+   COMPONENTES.CSS - Estilos de Componentes
+   ======================================== */
+
+/* ========================================
+   SELO - Linha Decorativa com Nome da Turma
+   ======================================== */
+
+.selo {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-base);
+    width: 100%;
+    justify-content: center;
+    animation: fadeDown 0.8s ease-out;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.selo-texto {
+    font-family: var(--fonte-sans);
+    font-size: var(--tamanho-sm);
+    font-weight: var(--peso-bold);
+    color: var(--smart-blue);
+    white-space: nowrap;
+}
+
+.selo-linha-esquerda,
+.selo-linha-direita {
+    display: inline-block;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--smart-blue));
+    flex: 1;
+    max-width: 60px;
+}
+
+.selo-linha-direita {
+    background: linear-gradient(to left, transparent, var(--smart-blue));
+}
+
+/* ========================================
+   HERO - Título Principal
+   ======================================== */
+
+.hero {
+    text-align: center;
+    animation: fadeUp 1s ease-out 0.2s both;
+    width: 100%;
+}
+
+.hero-eyebrow {
+    font-family: var(--fonte-sans);
+    font-size: clamp(0.875rem, 2vw, 1rem);
+    font-weight: 500;
+    color: var(--smart-blue);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: var(--espaco-base);
+}
+
+.hero-titulo {
+    font-family: var(--fonte-serif);
+    font-size: clamp(2rem, 8vw, 5rem);
+    font-weight: var(--peso-muito-bold);
+    line-height: 1.3;
+    color: var(--cor-branco);
+    margin-bottom: var(--espaco-lg);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.destaque {
+    font-style: italic;
+    color: var(--smart-blue);
+    text-decoration: underline;
+    text-decoration-color: var(--smart-blue);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+
+.hero-subtitulo {
+    font-family: var(--fonte-serif);
+    font-size: clamp(1rem, 4vw, 1.5rem);
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: var(--peso-regular);
+    font-style: italic;
+}
+
+/* ========================================
+   ORNAMENTO - Separador com Diamantes
+   ======================================== */
+
+.ornamento {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaco-lg);
+    animation: fadeUp 1s ease-out 0.4s both;
+    width: 100%;
+}
+
+.diamante {
+    font-size: 0.75rem;
+    color: var(--smart-blue);
+    opacity: 0.7;
+}
+
+.diamante-centro {
+    font-size: 0.5rem;
+    color: var(--smart-blue);
+    opacity: 1;
+    filter: drop-shadow(0 4px 12px rgba(4, 102, 200, 0.4));
+}
+
+/* ========================================
+   FOTO - Avatar Circular com Anel Rotativo
+   ======================================== */
+
+.foto-container {
+    animation: fadeUp 1s ease-out 0.6s both;
+}
+
+.foto-anel {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    border-radius: var(--raio-completo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--sombra-lg), 
+                0 0 40px rgba(4, 102, 200, 0.4);
+    margin: 0 auto;
+}
+
+.foto-anel::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--raio-completo);
+    border: 3px solid transparent;
+    border-top-color: var(--smart-blue);
+    border-right-color: var(--smart-blue);
+    animation: spinSlow 3s linear infinite;
+    box-shadow: inset 0 0 20px rgba(4, 102, 200, 0.3);
+}
+
+.foto {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--raio-completo);
+    object-fit: cover;
+    border: 8px solid var(--cor-branco);
+    background: var(--cor-luz);
+    box-shadow: 0 0 30px rgba(4, 102, 200, 0.2);
+}
+
+.foto-placeholder {
+    font-size: 4rem;
+    color: var(--smart-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* ========================================
+   CARTA - Card com Glassmorphism
+   ======================================== */
+
+.carta {
+    position: relative;
+    padding: clamp(1.2rem, 4vw, 3rem);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--raio-lg);
+    animation: fadeUp 1s ease-out 0.8s both;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.carta::before {
+    content: '"';
+    font-family: var(--fonte-serif);
+    font-size: 4rem;
+    color: var(--smart-blue);
+    opacity: 0.3;
+    position: absolute;
+    top: 0.5rem;
+    left: 1rem;
+    line-height: 1;
+}
+
+.carta-texto {
+    font-family: var(--fonte-serif);
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.8;
+    margin-bottom: var(--espaco-lg);
+    font-weight: var(--peso-regular);
+}
+
+.carta-texto:last-of-type {
+    margin-bottom: var(--espaco-2xl);
+}
+
+/* ========================================
+   TAG DA TURMA
+   ======================================== */
+
+.tag-turma {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-sm);
+    background-color: var(--smart-blue);
+    color: var(--cor-branco);
+    padding: var(--espaco-sm) var(--espaco-lg);
+    border-radius: var(--raio-completo);
+    font-size: var(--tamanho-xs);
+    font-weight: var(--peso-bold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: var(--espaco-lg);
+    box-shadow: 0 4px 15px rgba(4, 102, 200, 0.3);
+}
+
+.tag-turma i {
+    font-size: 0.625rem;
+}
+
+/* ========================================
+   DETALHES - Data e Local
+   ======================================== */
+
+.detalhes {
+    display: flex;
+    gap: var(--espaco-lg);
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 1s ease-out 0.9s both;
+    width: 100%;
+}
+
+.detalhe-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espaco-sm);
+    background: rgba(255, 255, 255, 0.08);
+    padding: var(--espaco-base) var(--espaco-lg);
+    border-radius: var(--raio-md);
+    min-width: 160px;
+}
+
+.detalhe-icone {
+    font-size: var(--tamanho-2xl);
+}
+
+.detalhe-texto {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--tamanho-base);
+    margin-bottom: 0;
+}
+
+/* ========================================
+   BOTÕES
+   ======================================== */
+
+.btn {
+    padding: var(--espaco-base) var(--espaco-xl);
+    font-size: var(--tamanho-base);
+    font-weight: var(--peso-bold);
+    border-radius: var(--raio-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaco-sm);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transicao-normal);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: clamp(0.875rem, 2vw, 1rem);
+    min-height: 48px;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Botão Primário - Aceito */
+.btn-primary {
+    background: linear-gradient(135deg, var(--smart-blue), var(--sapphire));
+    color: var(--cor-branco);
+    box-shadow: 0 4px 15px rgba(4, 102, 200, 0.4);
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(4, 102, 200, 0.6);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(4, 102, 200, 0.4);
+}
+
+/* Botão Danger - Não Aceito */
+.btn-danger {
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+    border: 2px solid rgba(231, 76, 60, 0.5);
+    font-weight: var(--peso-bold);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: rgba(231, 76, 60, 0.15);
+    border-color: rgba(231, 76, 60, 0.7);
+    transform: scale(0.98);
+}
+
+/* Botão Secundário */
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--cor-branco);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.btn-icone {
+    font-size: var(--tamanho-lg);
+    animation: popIn 0.5s ease-out;
+}
+
+.btn-texto {
+    display: inline-block;
+}
+
+/* ========================================
+   CONTAINER DE BOTÕES
+   ======================================== */
+
+.botoes-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-lg);
+    align-items: center;
+    animation: fadeUp 1s ease-out 1.1s both;
+    width: 100%;
+    position: relative;
+}
+
+.btn-row {
+    display: flex;
+    gap: var(--espaco-lg);
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.btn-row .btn {
+    flex: 1;
+    min-width: 200px;
+    max-width: 250px;
+}
+
+.btn-divider {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+    font-family: var(--fonte-serif);
+}
+
+/* ========================================
+   BOTÕES SECUNDÁRIOS
+   ======================================== */
+
+.botoes-secundarios {
+    animation: fadeUp 1s ease-out 1.2s both;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.botoes-secundarios .btn {
+    min-width: 250px;
+}
+
+/* ========================================
+   TOOLTIP - Mensagens Humoradas
+   ======================================== */
+
+.tooltip {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--cor-branco);
+    color: var(--cor-principal);
+    padding: var(--espaco-base) var(--espaco-xl);
+    border-radius: var(--raio-md);
+    box-shadow: var(--sombra-lg);
+    font-size: var(--tamanho-sm);
+    font-weight: var(--peso-bold);
+    text-align: center;
+    max-width: 90%;
+    z-index: var(--z-tooltip);
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transicao-normal);
+    pointer-events: none;
+    animation: slideUpFade 0.4s ease-out;
+}
+
+.tooltip.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.tooltip-texto {
+    display: inline-block;
+}
+
+/* ========================================
+   OVERLAYS
+   ======================================== */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 18, 51, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaco-xl);
+    z-index: var(--z-overlay);
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transicao-normal);
+    padding: var(--espaco-2xl);
+    text-align: center;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.btn-close {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--cor-branco);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: var(--espaco-base) var(--espaco-xl);
+    border-radius: var(--raio-md);
+    font-family: var(--fonte-sans);
+    font-size: var(--tamanho-base);
+    font-weight: var(--peso-bold);
+    cursor: pointer;
+    transition: all var(--transicao-normal);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    min-width: 150px;
+    min-height: 48px;
+}
+
+.btn-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.btn-close:active {
+    transform: translateY(0);
+}
+
+.overlay-icon {
+    font-size: clamp(3rem, 10vw, 5rem);
+    animation: popIn 0.6s ease-out 0.2s both;
+    display: inline-block;
+}
+
+.overlay-titulo {
+    font-family: var(--fonte-serif);
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    color: var(--cor-branco);
+    margin-bottom: var(--espaco-base);
+    font-weight: var(--peso-muito-bold);
+}
+
+.overlay-texto {
+    font-size: var(--tamanho-lg);
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: var(--espaco-sm);
+    font-family: var(--fonte-serif);
+}
+
+.overlay-subtexto {
+    font-size: var(--tamanho-base);
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: var(--espaco-xl);
+    font-family: var(--fonte-sans);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.footer {
+    text-align: center;
+    animation: fadeUp 1s ease-out 1.3s both;
+    width: 100%;
+    padding-top: var(--espaco-xl);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-texto {
+    font-family: var(--fonte-serif);
+    font-size: var(--tamanho-base);
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: var(--espaco-sm);
+    font-weight: var(--peso-regular);
+}
+
+.footer-subtexto {
+    font-size: var(--tamanho-sm);
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0;
+    font-style: italic;
+}
+
+/* ========================================
+   ANIMAÇÕES KEYFRAMES
+   ======================================== */
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@keyframes spinSlow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes swapBump {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(100vh) rotateZ(360deg);
+        opacity: 0;
+    }
+}
